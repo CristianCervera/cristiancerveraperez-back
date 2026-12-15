@@ -50,11 +50,17 @@ export const reorderSchema = z.object({ ids: z.array(z.number().int().positive()
 export const profileSchema = z.object({
   name: text(120).min(1),
   headline: text(200).default(''),
+  /** Frase corta bajo el nombre en la portada. */
+  tagline: text(300).default(''),
   location: text(120).default(''),
   availability: text(160).default(''),
   about: text(6000).default(''),
   email: z.union([z.literal(''), z.email().max(200)]).default(''),
   avatarMediaId: z.number().int().positive().nullable().default(null),
+  /** Cifras destacadas de «Sobre mí» (7+ · años con Vue…). */
+  highlights: z.array(z.object({ value: text(12).min(1), label: text(80).min(1) })).max(6).default([]),
+  /** Clientes o empresas para los que has trabajado. */
+  clients: z.array(text(60).min(1)).max(40).default([]),
   socials: z.array(z.object({ label: text(40).min(1), url })).max(12).default([]),
   experience: z
     .array(

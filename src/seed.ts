@@ -18,26 +18,97 @@ const repoLinks = (front: string, back?: string, isPrivate = false) => [
 
 export const seedProfile = profileSchema.parse({
   name: 'Cristian Cervera Pérez',
-  headline: 'Desarrollador full-stack',
-  location: '',
-  availability: 'Abierto a nuevos proyectos',
+  headline: 'Frontend Developer · Vue 3 · TypeScript',
+  tagline: 'Más de 7 años creando interfaces y dashboards con Vue. Hoy construyo productos completos, de la interfaz a la base de datos, con IA aplicada a negocio.',
+  location: 'Valencia, España',
+  availability: 'Buscando puesto como Frontend Developer',
   about:
-    'Diseño y construyo productos web completos, de la interfaz a la base de datos: aplicaciones de gestión, CRMs, herramientas con IA y webs para negocios reales.\n\n' +
-    'Trabajo con Angular, React, Vue y Astro en el front, y con NestJS, Express y Fastify sobre PostgreSQL o MongoDB en el back. Me importan los detalles que no se ven: sesiones seguras, accesibilidad, apps instalables (PWA), varios idiomas y un diseño cuidado en móvil y escritorio.\n\n' +
-    'Últimamente integro modelos de IA (Claude) en productos de verdad: copilotos con herramientas, búsqueda en lenguaje natural y generación de contenido.',
-  email: '',
+    'Llevo más de 7 años desarrollando frontend con Vue 3 y Tailwind CSS: dashboards B2B y apps corporativas para clientes como Telefónica, EY, Astara o Pamesa.\n\n' +
+    'Vengo del hardware y las telecomunicaciones, lo que me dio una forma muy analítica de resolver problemas.\n\n' +
+    'En el último tiempo he incorporado la IA a mi forma de trabajar. Me permite construir proyectos completos, frontend y backend, de forma autónoma. Pero la IA no sustituye el criterio: reviso, testeo y decido la arquitectura de todo lo que genera.\n\n' +
+    'Busco un puesto como Frontend Developer donde aportar experiencia en Vue y una forma de trabajar actualizada con IA.',
+  email: 'cristiancerveraperez@gmail.com',
   avatarMediaId: null,
+  highlights: [
+    { value: '7+', label: 'años desarrollando frontend con Vue' },
+    { value: '10', label: 'productos propios, de la interfaz a la API' },
+    { value: '9+', label: 'clientes B2B con dashboards y apps' },
+  ],
+  clients: ['Telefónica', 'EY', 'Astara', 'Grupo Pamesa', 'LLYC', 'Grupo Ferrer', 'Idai', 'Vivood', 'Openfinance'],
   socials: [
     { label: 'LinkedIn', url: 'https://www.linkedin.com/in/cristiancerveraperez/' },
     { label: 'GitHub', url: GH },
   ],
-  experience: [],
-  education: [],
+  experience: [
+    {
+      company: 'Proyectos propios',
+      role: 'Desarrollo de producto con IA',
+      location: 'Valencia',
+      start: 'Sep 2026',
+      end: '',
+      description:
+        'IA aplicada a negocio: un CRM inmobiliario con un asistente que consulta y actualiza los datos, búsqueda en lenguaje natural, generación de textos y análisis de imágenes.\n' +
+        'Productos completos: interfaz, API, base de datos, usuarios y login, tiempo real y despliegue en la nube.\n' +
+        'Mi papel: decidir qué construir y cómo, revisar y probar cada cambio, corregir lo que falla y publicarlo.',
+    },
+    {
+      company: 'Zeus by LLYC',
+      role: 'Desarrollador front-end',
+      location: 'Comunidad Valenciana',
+      start: 'May 2019',
+      end: 'Sep 2026',
+      description:
+        'Especialista en interfaces y visualización de datos: apps móviles y cuadros de mando para datos masivos.\n' +
+        'Grupo Pamesa: app móvil de gestión interna, control de inventario y métricas de todas las marcas del grupo (Pamesa, Tau, Geotiles, Ecoceramic, Navarti).\n' +
+        'Dashboards interactivos y apps para Telefónica, EY, Astara, LLYC, Grupo Ferrer, Idai, Vivood y Openfinance, entre otros.\n' +
+        'Vue 2 → Vue 3, Tailwind CSS, HTML5 y CSS3; sprints ágiles con el equipo de backend, Git (GitLab) y ClickUp.',
+    },
+    {
+      company: 'PaellaSoft',
+      role: 'Programador web (prácticas DAW)',
+      location: 'Valencia',
+      start: 'Abr 2018',
+      end: 'Jul 2018',
+      description:
+        'Frontend desde cero de una app de control de fichajes (proyecto final de grado) y de una herramienta de gestión interna para la inmobiliaria KW.\n' +
+        'Apps híbridas con AngularJS, Ionic y Cordova; primeros proyectos con TypeScript, integrando la API con el equipo de backend.',
+    },
+    {
+      company: 'Ayuntamiento de Mislata',
+      role: 'Desarrollador web (beca de verano)',
+      location: 'Mislata',
+      start: 'Jun 2015',
+      end: 'Sep 2015',
+      description:
+        'Herramienta web interna para centralizar la gestión de recursos del ayuntamiento, construida desde cero y de forma autónoma: toma de requisitos con el personal, desarrollo y despliegue en dos meses.',
+    },
+    {
+      company: 'Kit Informática',
+      role: 'Técnico de hardware (prácticas)',
+      location: 'Comunidad Valenciana',
+      start: 'Mar 2012',
+      end: 'Jul 2012',
+      description: 'Diagnóstico y reparación avanzada de portátiles y equipos de sobremesa, reinstalación de sistemas y control de calidad antes de la entrega.',
+    },
+    {
+      company: 'Infovalencia',
+      role: 'Técnico de soporte (prácticas)',
+      location: 'Comunidad Valenciana',
+      start: 'Mar 2010',
+      end: 'Jul 2010',
+      description: 'Montaje y reparación de ordenadores, sistemas operativos, recuperación de datos y puesta a punto de equipos.',
+    },
+  ],
+  education: [
+    { school: 'CIPFP Mislata', degree: 'Grado Superior en Desarrollo de Aplicaciones Web', start: '2016', end: '2018', description: '' },
+    { school: 'Escuelas Profesionales Luis Amigó', degree: 'Grado Superior en Telecomunicaciones e Informática', start: '2010', end: '2012', description: '' },
+    { school: 'Escuelas Profesionales Luis Amigó', degree: 'Grado Medio en Electrónica de Consumo', start: '2008', end: '2010', description: '' },
+  ],
   skills: [
-    { group: 'Front-end', items: ['TypeScript', 'Angular', 'React', 'Vue 3', 'Astro', 'Tailwind CSS', 'PWA', 'i18n'] },
-    { group: 'Back-end', items: ['Node.js', 'NestJS', 'Express', 'Fastify', 'Socket.IO', 'REST / OpenAPI', 'JWT y sesiones seguras'] },
-    { group: 'Datos', items: ['PostgreSQL', 'MongoDB', 'Drizzle ORM', 'Knex', 'TypeORM', 'SQLite'] },
-    { group: 'Cloud y herramientas', items: ['Cloudflare Workers', 'Render', 'Docker', 'Git', 'Vitest', 'Claude API'] },
+    { group: 'Front-end', items: ['Vue 3', 'TypeScript', 'Tailwind CSS', 'HTML5 y CSS3', 'React', 'Angular', 'Astro', 'Visualización de datos', 'PWA'] },
+    { group: 'IA', items: ['IA generativa para desarrolladores web', 'API de Claude', 'Agentes con herramientas', 'Búsqueda en lenguaje natural'] },
+    { group: 'Back-end y datos', items: ['APIs REST', 'Node.js', 'NestJS', 'Express', 'Fastify', 'PostgreSQL', 'MongoDB', 'Socket.IO'] },
+    { group: 'Forma de trabajar', items: ['Scrum y sprints', 'Git / GitLab', 'ClickUp', 'Vitest', 'Cloudflare', 'Render'] },
   ],
   languages: [],
   certifications: [],
@@ -378,7 +449,9 @@ Web estática sin dependencias ni compilación, servida con Cloudflare Workers.`
 /** Carga el perfil y los proyectos iniciales si la base de datos está vacía. */
 export async function seedIfEmpty(db: Db, opts: { withImages?: boolean } = {}) {
   const repo = createRepo(db);
-  if (!(await repo.getProfile())) await repo.saveProfile(seedProfile);
+  const profile = await repo.getProfile();
+  // Perfil nuevo, o el de ejemplo de la primera versión (sin tocar): carga el de LinkedIn.
+  if (!profile || (profile.headline === 'Desarrollador full-stack' && !profile.experience?.length)) await repo.saveProfile(seedProfile);
   const existing = await repo.listProjects({ publishedOnly: false });
   if (existing.length) return false;
 
