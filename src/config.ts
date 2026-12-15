@@ -2,6 +2,15 @@ import 'dotenv/config';
 
 const isProd = process.env.NODE_ENV === 'production';
 
+// En producción faltar cualquiera de estas es un error: se avisa de todas a la vez.
+// DATABASE_URL también, porque sin ella se usaría la base embebida, que se borra en cada despliegue.
+if (isProd) {
+  const missing = ['ADMIN_EMAIL', 'ADMIN_PASSWORD', 'JWT_SECRET', 'DATABASE_URL'].filter((k) => !process.env[k]);
+  if (missing.length) {
+    throw new Error(`Faltan variables de entorno: ${missing.join(', ')}. Añádelas en Render › cristiancerveraperez-api › Environment.`);
+  }
+}
+
 function required(name: string, devDefault: string): string {
   const value = process.env[name];
   if (value) return value;
