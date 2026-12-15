@@ -75,26 +75,38 @@ async function createPglite(dir: string): Promise<Db> {
   };
 }
 
-function createPg(url: string): Db {
+function createPg(url: string, schema: string): Db {
   const pool = new pg.Pool({
     connectionString: url,
-    ssl: /sslmode=require|render\.com/.test(url) ? { rejectUnauthorized: false } : undefined,
+    ssl: /sslmode=require|render\.com|neon\.tech|supabase/.test(url) ? { rejectUnauthorized: false } : undefined,
   });
+  // Cada conexión nueva fija su search_path una vez, antes de su primera consulta.
+  const ready = new WeakSet<pg.PoolClient>();
+  async function run<T>(fn: (c: pg.PoolClient) => Promise<T>): Promise<T> {
+    const client = await pool.connect();
+    try {
+      if (schema && !ready.has(client)) {
+        await client.query(`set search_path to "${schema}", public`);
+        ready.add(client);
+      }
+      return await fn(client);
+    } finally {
+      client.release();
+    }
+  }
   return {
-    query: async (sql, params) => {
-      const res = await pool.query(sql, params as unknown[] | undefined);
-      return { rows: res.rows };
-    },
-    exec: async (sql) => {
-      await pool.query(sql);
-    },
+    query: (sql, params) => run(async (c) => ({ rows: (await c.query(sql, params as unknown[] | undefined)).rows })),
+    exec: (sql) => run(async (c) => void (await c.query(sql))),
     close: () => pool.end(),
   };
 }
 
 export async function openDb(opts: { url?: string; pgliteDir?: string } = {}): Promise<Db> {
   const url = opts.url ?? config.databaseUrl;
-  const db = url ? createPg(url) : await createPglite(opts.pgliteDir ?? config.pgliteDir);
+  const schema = config.dbSchema;
+  if (schema && !/^[a-z_][a-z0-9_]{0,62}$/.test(schema)) throw new Error('DB_SCHEMA solo admite minúsculas, números y _');
+  const db = url ? createPg(url, schema) : await createPglite(opts.pgliteDir ?? config.pgliteDir);
+  if (url && schema) await db.exec(`create schema if not exists "${schema}"`);
   await db.exec(SCHEMA);
   return db;
 }

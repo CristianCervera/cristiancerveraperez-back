@@ -1,8 +1,7 @@
-# Blueprint de Render: API + base de datos + web (front en el repo cristiancerveraperez).
+# Blueprint de Render: API + web (front en el repo cristiancerveraperez).
 # La web reenvía /api/* a la API, así que todo va por el mismo dominio y la cookie de sesión funciona.
-databases:
-  - name: cristiancerveraperez-db
-    plan: free
+# Base de datos: pon en DATABASE_URL la de cualquier PostgreSQL (Neon, Supabase o una de Render que ya tengas).
+# Con DB_SCHEMA las tablas van en su propio esquema y no chocan con las de otros proyectos de la misma base.
 
 services:
   - type: web
@@ -18,9 +17,9 @@ services:
       - key: NODE_ENV
         value: production
       - key: DATABASE_URL
-        fromDatabase:
-          name: cristiancerveraperez-db
-          property: connectionString
+        sync: false
+      - key: DB_SCHEMA
+        value: portfolio
       - key: JWT_SECRET
         generateValue: true
       - key: ADMIN_EMAIL

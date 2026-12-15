@@ -13,6 +13,8 @@ export const config = {
   isProd,
   port: Number(process.env.PORT ?? 3000),
   databaseUrl: process.env.DATABASE_URL ?? '',
+  /** Esquema de PostgreSQL donde van las tablas: permite compartir una base de datos con otros proyectos. */
+  dbSchema: process.env.DB_SCHEMA ?? '',
   pgliteDir: process.env.PGLITE_DIR ?? './data/pglite',
   adminEmail: required('ADMIN_EMAIL', 'admin@cristiancerveraperez.dev').toLowerCase(),
   adminPassword: required('ADMIN_PASSWORD', 'admin'),

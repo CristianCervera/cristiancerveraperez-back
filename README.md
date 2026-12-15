@@ -38,5 +38,5 @@ Panel (con sesión): `POST /api/auth/login|logout`, `GET /api/auth/me`, y bajo `
 
 ## Despliegue
 
-`render.yaml` crea en Render la base de datos, la API y la web estática (que reenvía `/api/*` a la API). Rellena `ADMIN_EMAIL` y `ADMIN_PASSWORD` al crearlo.
+`render.yaml` crea en Render la API y la web estática (que reenvía `/api/*` a la API). Al crearlo pide `ADMIN_EMAIL`, `ADMIN_PASSWORD` y `DATABASE_URL`: cualquier PostgreSQL vale (Neon, Supabase o una base de Render que ya tengas). Las tablas van en el esquema `DB_SCHEMA` (`portfolio`), así que se puede compartir la base de datos con otro proyecto sin que choquen.
 También puedes servir el front desde la API: `STATIC_DIR=../cristiancerveraperez/dist npm start`.
